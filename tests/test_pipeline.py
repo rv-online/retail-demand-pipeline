@@ -18,6 +18,8 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(summary["record_count"], 8)
         self.assertEqual(summary["top_product_by_units"], "Desk Lamp")
         self.assertEqual(summary["total_revenue"], on_disk["total_revenue"])
+        self.assertEqual(summary["strongest_day"], "2026-03-03")
+        self.assertIn("West", summary["region_product_revenue"])
 
 
 if __name__ == "__main__":

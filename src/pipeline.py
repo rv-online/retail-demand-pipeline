@@ -76,21 +76,34 @@ def summarize(orders: Iterable[OrderRecord], rejected_count: int) -> dict[str, o
     by_region: dict[str, float] = defaultdict(float)
     by_product: dict[str, int] = defaultdict(int)
     by_day: dict[str, float] = defaultdict(float)
+    region_product_revenue: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     orders_list = list(orders)
 
     for order in orders_list:
         by_region[order.region] += order.revenue
         by_product[order.product] += order.units
         by_day[order.order_date] += order.revenue
+        region_product_revenue[order.region][order.product] += order.revenue
+
+    average_order_value = round(sum(order.revenue for order in orders_list) / len(orders_list), 2) if orders_list else 0.0
+    strongest_day = max(by_day, key=by_day.get, default=None)
+    run_rate_forecast = round((sum(order.revenue for order in orders_list) / max(len(by_day), 1)) * 30, 2) if orders_list else 0.0
 
     return {
         "record_count": len(orders_list),
         "rejected_count": rejected_count,
         "total_revenue": round(sum(order.revenue for order in orders_list), 2),
+        "average_order_value": average_order_value,
         "top_region_by_revenue": max(by_region, key=by_region.get, default=None),
         "top_product_by_units": max(by_product, key=by_product.get, default=None),
+        "strongest_day": strongest_day,
+        "monthly_run_rate_forecast": run_rate_forecast,
         "daily_revenue": {day: round(value, 2) for day, value in sorted(by_day.items())},
         "region_revenue": {region: round(value, 2) for region, value in sorted(by_region.items())},
+        "region_product_revenue": {
+            region: {product: round(value, 2) for product, value in sorted(products.items())}
+            for region, products in sorted(region_product_revenue.items())
+        },
         "orders": [asdict(order) | {"revenue": order.revenue, "order_date": order.order_date} for order in orders_list],
     }
 

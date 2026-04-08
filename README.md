@@ -5,6 +5,7 @@ Python ETL project that ingests raw retail orders, validates records, builds cle
 - schema validation
 - rejected-row handling
 - deterministic transformations
+- run-rate and merchandising summaries
 - unit tests
 - warehouse-oriented SQL modeling
 
@@ -22,4 +23,4 @@ python -m unittest discover -s tests
 
 ## Why It Plays Well For Recruiters
 
-This repo shows clear ownership of ingestion, transformation, and analytics instead of only notebooks. It is small enough to review quickly and structured enough to extend into DuckDB, Airflow, dbt, or Spark later.
+This repo shows clear ownership of ingestion, transformation, and analytics instead of only notebooks. The summary output now includes region-product revenue cuts, strongest-day detection, and a simple monthly run-rate forecast so it reads more like a lightweight analytics mart than a CSV script.
